@@ -69,7 +69,9 @@ BEGIN
 		-- DELETE INSTANCE
 		EXEC @ret = sp_OADestroy @token;
 		------------------------
-		
+		IF (@status = 400) AND EXISTS (SELECT * FROM @responseTable WHERE result = 'Puzzle inputs differ by user.  Please log in to get your puzzle input. ')
+			THROW 50001, 'The token expired, please refresh the token in dbo.SecretKeys', 10;
+
 		IF (@status = 200)
 			INSERT CachedData(Year, Day, Type, Data)
 			SELECT @Year, @Day, @Type, Result
