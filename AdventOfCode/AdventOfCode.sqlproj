@@ -70,6 +70,7 @@
     <Build Include="dbo\Stored Procedures\AOC2025_Day6.sql" />
     <Build Include="dbo\Stored Procedures\AOC2026_Day1.sql" />
     <Build Include="dbo\Stored Procedures\AOC2026_Day2.sql" />
+    <Build Include="dbo\Stored Procedures\AOC2026_Day3.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SqlSchemaCompare2.scmp" />
